@@ -5,7 +5,7 @@ import { version } from 'vue';
 
 export default createProtoConfig(
   { tsconfigRootDir: import.meta.dirname, vue: { version } },
-  globalIgnores(['node_modules/**', 'dist/**', '*.log']),
+  globalIgnores(['node_modules/**', 'dist/**', '.local/**', '*.log']),
   {
     name: 'ghost-and-found/browser',
     files: ['src/**/*.{js,ts,vue}'],
@@ -13,7 +13,7 @@ export default createProtoConfig(
   },
   {
     name: 'ghost-and-found/node',
-    files: ['*.config.{js,ts}'],
+    files: ['*.config.{js,ts}', 'scripts/**/*.js', 'tests/**/*.js', 'src/**/*.test.ts'],
     languageOptions: { globals: globals.node },
   },
 );

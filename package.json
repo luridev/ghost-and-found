@@ -12,30 +12,39 @@
     },
     "packageManager": {
       "name": "npm",
-      "version": "11.19.0",
+      "version": "12.2.2",
       "onFail": "error"
     }
   },
-  "packageManager": "npm@11.19.0",
+  "packageManager": "npm@12.2.2",
   "scripts": {
-    "build": "npm run typecheck && vite build",
+    "assets": "node scripts/prepare/prepare.js",
+    "build": "npm run assets && npm run typecheck && vite build",
     "check:commit": "npm run lint && npm run typecheck",
-    "dev": "vite",
+    "dev": "npm run assets && vite",
     "lint": "npm run lint:eslint && npm run lint:stylelint",
     "lint:eslint": "eslint . --cache --cache-strategy metadata --concurrency auto",
     "lint:fix": "npm run lint:eslint -- --fix && npm run lint:stylelint -- --fix",
     "lint:stylelint": "stylelint \"**/*.{css,vue}\" --cache --cache-strategy metadata",
     "preview": "vite preview",
     "release": "npm run validate && npm run build && bumpp",
+    "test": "node --import ./tests/register/register.js --test \"src/**/*.test.ts\"",
+    "test:e2e": "npm run assets && node --import ./tests/register/register.js tests/game/game.js",
     "typecheck": "vue-tsc -b",
-    "validate": "npm run check:commit"
+    "validate": "npm run check:commit && npm test"
   },
   "dependencies": {
+    "phaser": "^4.3.0",
     "vue": "^3.5.44"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@fontsource/berkshire-swash": "^6.0.0",
+    "@fontsource/lora": "^6.0.0",
+    "@fontsource/nunito": "^6.0.0",
+    "@fontsource/playfair-display": "^6.0.0",
     "@protoapps/browser-targets": "^0.1.0",
     "@protoapps/eslint-config": "^0.3.3",
     "@protoapps/stylelint-config": "^0.1.0",
@@ -48,6 +57,8 @@
     "eslint-plugin-vuejs-accessibility": "^2.6.3",
     "globals": "^17.14.0",
     "lefthook": "^2.2.2",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.34.5",
     "stylelint": "^17.16.0",
     "typescript": "^6.0.3",
     "vite": "^8.3.5",
@@ -55,6 +66,7 @@
     "vue-tsc": "^3.3.14"
   },
   "allowScripts": {
-    "lefthook@2.2.2": true
+    "lefthook@2.2.2": true,
+    "sharp@0.34.5": true
   }
 }

@@ -3,8 +3,9 @@ import { getBrowserTargets } from '@protoapps/browser-targets';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vite';
 
-export default defineConfig(({ command, isPreview }) => ({
-  base: command === 'serve' && isPreview !== true ? '/' : '/ghost-and-found/',
+export default defineConfig({
+  base: './',
+  optimizeDeps: { entries: ['index.html'] },
   plugins: [vue()],
   resolve: {
     alias: {
@@ -14,4 +15,4 @@ export default defineConfig(({ command, isPreview }) => ({
   build: {
     target: getBrowserTargets(),
   },
-}));
+});

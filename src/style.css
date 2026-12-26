@@ -1,21 +1,330 @@
+@import url("@fontsource/berkshire-swash/latin-400.css");
+@import url("@fontsource/playfair-display/latin-700.css");
+@import url("@fontsource/lora/latin-700.css");
+@import url("@fontsource/lora/cyrillic-700.css");
+@import url("@fontsource/nunito/latin-800.css");
+@import url("@fontsource/nunito/latin-900.css");
+@import url("@fontsource/nunito/cyrillic-800.css");
+
 * {
   box-sizing: border-box;
 }
 
 :root {
-  background: #141720;
-  color: #e5e5ec;
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  font-synthesis: none;
-  line-height: 1.5;
   color-scheme: dark;
+  color: #ffedff;
+  background: #2c1044;
+  font: 800 16px Nunito, sans-serif;
+}
+
+@supports (overscroll-behavior: none) {
+  html, body {
+    overscroll-behavior: none;
+  }
 }
 
 body {
-  min-width: 1048px;
   margin: 0;
+  overflow: hidden;
 }
 
-button {
+.App {
+  --cream: #ffedff;
+  --gold: #f4afff;
+  --aqua: #74ead1;
+  --heading: lora, georgia, serif;
+  --muted: #e4c8ed;
+  --hot: #ffdaff;
+  --fine: #db96ff50;
+  --sheet: #2c1044;
+  --switch: #471856;
+  --control: #744488;
+  --highlight: #fceaff;
+  --edge: clamp(12px, 2.4vw, 36px);
+  --left: env(safe-area-inset-left, 0px);
+  --right: env(safe-area-inset-right, 0px);
+  --top: env(safe-area-inset-top, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --available: calc(100vw - var(--left) - var(--right) - 16px);
+  --bar-top: 68px;
+  --bar-bottom: 112px;
+
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--cream);
+  font: 800 18px/1.3 Nunito, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (width < 600px) {
+  .App {
+    --bar-top: 60px;
+    --bar-bottom: 96px;
+  }
+}
+
+@media (height < 560px) {
+  .App {
+    --bar-top: 50px;
+    --bar-bottom: 66px;
+  }
+}
+
+.App__interface,
+.App__field,
+.App__space {
+  position: absolute;
+  inset: 0;
+}
+
+.App__interface {
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Phaser measures this rectangle inside the fixed HUD and the safe area. */
+.App__space {
+  inset: calc(var(--bar-top) + var(--top)) var(--right) calc(var(--bar-bottom) + var(--bottom)) var(--left);
+  pointer-events: none;
+}
+
+.App__field {
+  visibility: hidden;
+  outline: none;
+  touch-action: none;
+}
+
+.App__field:focus-visible + .App__space {
+  z-index: 1;
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.App__field canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+:where(.App h1, .App h2, .App p, .App ul) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.App) ul {
+  list-style: none;
+}
+
+.App img {
+  display: block;
+  pointer-events: none;
+}
+
+:where(.App) button {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
   font: inherit;
+  touch-action: manipulation;
+}
+
+:where(.App) button:disabled {
+  cursor: default;
+}
+
+.App :focus-visible:not(.App__field) {
+  outline: 3px solid #84d9ff;
+  outline-offset: 3px;
+}
+
+.App .Surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.SafeArea {
+  position: absolute;
+  inset: var(--top) var(--right) var(--bottom) var(--left);
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  :where(.App) button:not(:disabled):hover {
+    filter: brightness(1.09);
+  }
+}
+
+:where(.App) button:not(:disabled):active {
+  filter: brightness(.95);
+  transform: translateY(2px);
+}
+
+:where(.SavedCount, .GameHud__progress) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cream);
+  font-size: 17px;
+  text-shadow: 0 2px 3px #170e21;
+}
+
+:where(.App) strong {
+  color: var(--gold);
+  font-weight: inherit;
+  font-size: 1.25em;
+  font-variant-numeric: tabular-nums;
+}
+
+.App__library, .App__library::after, .App__waiting {
+  position: absolute;
+  inset: 0;
+}
+
+.App__library {
+  background: var(--sheet);
+}
+
+.App__library > img {
+  object-fit: cover;
+  object-position: 20% 58%;
+}
+
+.App__library::after {
+  content: "";
+  background:
+    radial-gradient(ellipse 57% 47% at 66% 32%, #260744d6 5%, #26074469 55%, transparent 84%),
+    linear-gradient(180deg, #1d092e80, transparent 58%, #160229cb);
+}
+
+.App__library_dim::after {
+  background: #1d092ec7;
+}
+
+.Spark {
+  position: absolute;
+  top: 31%;
+  left: 3%;
+  width: 6%;
+  height: auto;
+  fill: var(--cream);
+  color: var(--gold);
+  filter: drop-shadow(0 0 4px #f398ff);
+  animation: glint 3.7s ease-in-out infinite;
+}
+
+.Spark:nth-child(3) {
+  top: 11%;
+  left: 83%;
+  width: 8%;
+  animation-delay: -1s;
+}
+
+.Spark:nth-child(4) {
+  top: 74%;
+  left: 90%;
+  width: 5%;
+  animation-delay: -2s;
+}
+
+.App__waiting {
+  grid-template-columns: min(230px, var(--available));
+  pointer-events: auto;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  font-size: 23px;
+}
+
+.App__waiting > svg {
+  height: 66px;
+  color: var(--cream);
+  width: 66px;
+  animation: float-title 1.3s ease-in-out infinite;
+}
+
+.GameGallery {
+  animation: rise .25s both;
+}
+
+:where(.GameGallery h1, .GameDialog__sheet h2, .EffectPanel h2) {
+  font: 700 clamp(21px, 7vw, 31px)/1.15 var(--heading);
+  text-shadow: 0 1px #7f3b99, 0 0 16px #f99fff38;
+  color: #ffdefd;
+  text-align: center;
+}
+
+.GameHud__visitor_transforming .GameHud__human {
+  animation: appear .44s .27s both;
+}
+
+.GameDialog__sheet {
+  animation: rise .24s both;
+}
+
+.GameDialog__cameo {
+  animation: appear .48s both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float-title {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes glint {
+  0%, 100% {
+    opacity: .18;
+    transform: scale(.62) rotate(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(45deg);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(.74);
+    filter: brightness(1.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.App_still *, .App_still *::before {
+  animation: none !important;
+  transition: none !important;
+}
+
+.App_suspended .GameHud__ribbon * {
+  animation-play-state: paused;
 }

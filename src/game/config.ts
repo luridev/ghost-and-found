@@ -1,23 +1,12 @@
-export const boardLayout = {
-  width: 1000,
-  height: 600,
-  padding: 24,
-  itemSize: 64,
-  maxRotation: 60,
-  verticalExponent: 0.4,
+import type { Effect } from '@/game/types';
+
+export const categories = ['objects', 'backgrounds', 'ghosts', 'humans', 'music'] as const;
+
+export const effects: Record<Effect, string> = {
+  sway: 'Покачивание', flashlight: 'Фонарик', leaves: 'Листья', fog: 'Туман', storm: 'Гроза', web: 'Паутина',
 };
 
-export const itemScales = {
-  target: { min: 0.7, max: 1.5 },
-  distraction: { min: 0.5, max: 1.5 },
-  largeDistraction: { min: 1.5, max: 2.3 },
-  largeDistractionChance: 0.2,
-};
-
-export const itemFilters = {
-  saturation: { min: 0.3, max: 0.75 },
-  brightness: { min: 0.5, max: 0.85 },
-};
+export const durations = { exit: 240, rescue: 720, appear: 360 };
 
 export const levelLimits = {
   minTargets: 3,
@@ -26,9 +15,8 @@ export const levelLimits = {
   maxDistractions: 65,
 };
 
-export const animationDurations = {
-  itemExit: 240,
-  rescue: 720,
+export const storage = {
+  saved: 'ghost-and-found.saved-count',
+  unlocked: 'ghost-and-found.unlocked',
+  settings: 'ghost-and-found.settings',
 };
-
-export const savedCountStorageKey = 'ghost-and-found.saved-count';

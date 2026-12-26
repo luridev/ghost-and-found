@@ -1,4 +1,9 @@
 node_modules/
+.local/
+public/art/thumbs/
+public/art/manifest.json
+public/skin/*
+!public/skin/menu.webp
 dist/
 *.tsbuildinfo
 *.log
